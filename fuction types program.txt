@@ -1,0 +1,229 @@
+import java.util.*;
+class Sample
+{
+static int reverse(int n)
+{
+int rev=0;
+while(n!=0)
+{
+rev=rev*10+(n%10);
+n=n/10;
+}
+return rev;
+}
+static void check_adam(int n)
+{
+int sq=n*n;
+int r=reverse(n);
+int sqr=r*r;
+int r1=reverse(sqr);
+if(r1==sq)
+System.out.println("Adam number");
+else
+System.out.println("not Adam");
+}
+static void prime()
+{
+Scanner sc=new Scanner(System.in);
+int p=sc.nextInt();
+int c=0;
+for(int i=2;i<=Math.sqrt(p);i++)
+{
+if(p%i==0)
+{
+c++;
+break;
+}
+}
+if(c==0)
+System.out.println("Prime");
+else
+System.out.println("Not Prime");
+}
+static String check_happy()
+{
+Scanner sc=new Scanner(System.in);
+int h=sc.nextInt();
+while(h>9)
+{
+int sum=0;
+while(h>0)
+{
+sum=sum+(h%10)*(h%10);
+h=h/10;
+}
+h=sum;
+}
+if(h==1 || h==7)
+return "Happy number";
+else
+return "Not Happy";
+}
+
+public static void main(String arg[])
+{
+Scanner sc=new Scanner(System.in);
+    int ch=0;
+    do{
+System.out.println("1.Adam's Number");
+System.out.println("2.Reverse Number");
+System.out.println("3.Prime number");
+System.out.println("4.Happy number");
+        System.out.println("5.Exit");
+ch=sc.nextInt();
+switch(ch)
+{
+case 1:
+int num=sc.nextInt();
+check_adam(num);
+break;
+case 2:
+int rnum=sc.nextInt();
+System.out.println(reverse(rnum));
+break;
+case 3:
+prime();
+break;
+case 4:
+System.out.println(check_happy());
+break;
+default:
+System.out.println("Enter correct choice");
+}
+    }while(ch!=5);
+}
+}
+
+recursion
+factorial
+
+import java.util.*;
+class Fact{
+    public static int fact(int n ,int c){
+        if(n==0){
+            System.out.println(c);
+            return 1;}
+            System.out.println(n);
+            return n*fact(n-1,c+1);
+    }
+   public static void main(String args[]){
+       Scanner sc=new Scanner(System.in);
+       int n=sc.nextInt();
+       int count=0;
+           System.out.println(fact(n,count));
+       }
+   }
+output
+5
+5
+4
+3
+2
+1
+5
+120
+
+import java.util.*;
+class Sample{
+    public static void a1(int n,int s,int p){
+       if(n==0){
+           if(s==p)
+               System.out.println("Accepted");
+           else
+               System.out.println("Not Accepted");
+           return;}
+           s=s+(n%10);
+           p=p*(n%10);
+           n=n/10;
+           return;
+    }
+   public static void main(String args[]){
+       Scanner sc=new Scanner(System.in);
+       int n=sc.nextInt();
+       int s=0,p=1;
+       a1(n,s,p);
+       }
+   }
+
+
+recursion without return
+import java.util.*;
+class Sample{
+    public static void a1(int n,int r){
+      if(n==0){
+           System.out.println(r);
+        return;
+    }
+      r=r*10+(n%10);
+        n=n/10;
+      a1(n,r);
+    }
+   public static void main(String args[]){
+       Scanner sc=new Scanner(System.in);
+       int n=sc.nextInt();
+       int rev=0;
+       a1(n,rev);
+     
+       }
+   }
+recursion with return
+import java.util.*;
+class Sample{
+  static int r=0;
+    public static int a1(int n){
+      if(n==0){
+        return r;
+    }
+      r=r*10+(n%10);
+      return a1(n/10);
+    }
+   public static void main(String args[]){
+       Scanner sc=new Scanner(System.in);
+       int n=sc.nextInt();
+       int rev=0;
+     int p=a1(n);
+       System.out.println(p);
+       }
+   }
+
+fibbonacci with return&arg
+import java.util.*;
+class Sample{
+  public static int fibb(int n){
+    if(n==0)
+      return 0;
+    if(n==1)
+      return 1;
+    return fibb(n-1)+fibb(n-2);
+  }
+   public static void main(String args[]){
+       Scanner sc=new Scanner(System.in);
+       int n=sc.nextInt();
+     for(int i=0;i<n;i++)
+       System.out.println(fibb(i));
+       }
+   }
+
+
+fibbonacci with memorization
+
+import java.util.*;
+class Sample{
+  static int arr[]=new int[10];
+  public static int fibb(int n){
+    if(n==0)
+      return 0;
+    if(n==1)
+      return 1;
+    if(arr[n]!=-1)
+      return arr[n];
+    return arr[n]=fibb(n-1)+fibb(n-2);
+  }
+   public static void main(String args[]){
+     Arrays.fill(arr,-1);
+       Scanner sc=new Scanner(System.in);
+       int n=sc.nextInt();
+     for(int i=0;i<n;i++)
+       System.out.println(fibb(i));
+       }
+   }
